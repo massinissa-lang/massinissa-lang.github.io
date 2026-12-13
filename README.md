@@ -2,15 +2,13 @@
 
 Portfolio personnel en HTML, CSS et JavaScript natif (sans framework, sans base de données), réalisé pour le projet final du cours de programmation web client.
 
-- **Site en ligne (GitHub Pages) :** https://
-- **Dépôt GitHub :** https://github.com/
-
+- **Site en ligne (GitHub Pages) :** https://massinissa-lang.github.io/
+- **Dépôt GitHub :** https://github.com/massinissa-lang/massinissa-lang.github.io
 ## Ouvrir le projet en local
 
 ```bash
-git clone https://github.com/
-cd NOM-DU-DEPOT
-```
+git clone https://github.com/massinissa-lang/massinissa-lang.github.io.git
+cd massinissa-lang.github.io
 
 Ouvrir ensuite `index.html` dans un navigateur (double-clic), ou lancer l'extension **Live Server** de VS Code.
 
