@@ -1,0 +1,647 @@
+/* =========================================================
+   Portfolio — Massinissa Toumi
+   Approche « mobile d'abord » : les styles de base visent
+   le petit écran, les @media en bas adaptent au grand écran.
+   ========================================================= */
+
+/* ---------- 1. Variables ----------
+   Couleurs reprises de la palette du site de La Cité (collegelacite.ca).
+   Changer une valeur ici change la couleur partout dans le site. */
+:root {
+    --couleur-fond: #ffffff; /* white */
+    --couleur-fond-alt: #e9f2ed; /* mint */
+    --couleur-carte: #ffffff;
+    --couleur-texte: #181d1b; /* blackGreen */
+    --couleur-texte-doux: #444746;
+    --couleur-accent: #246650; /* darkGreen2 : contraste 6,8:1 sur blanc */
+    --couleur-accent-fonce: #173f31; /* darkGreen */
+    --couleur-sur-accent: #ffffff; /* texte posé sur un fond accent (boutons) */
+    --couleur-vert-vif: #37bc67; /* green : seulement sur fond sombre */
+    --couleur-bordure: #c3e0ce; /* aqua */
+    --couleur-erreur: #aa4643; /* red */
+    --couleur-succes: #246650;
+    --couleur-entete: #181d1b; /* blackGreen, comme l'en-tête de La Cité */
+    --couleur-texte-entete: #ffffff;
+    --couleur-pied: #181d1b;
+    --couleur-texte-pied: #ffffff;
+
+    --police: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --rayon: 10px;
+    --largeur-max: 1100px;
+    --hauteur-entete: 4.5rem;
+}
+
+/* Mode sombre : js/theme.js écrit data-theme="sombre" sur <html>.
+   Seules les variables changent : toutes les règles du site restent les mêmes.
+   Tous les textes gardent un contraste d'au moins 6:1. */
+[data-theme="sombre"] {
+    color-scheme: dark; /* barres de défilement et contrôles en sombre */
+    --couleur-fond: #121715;
+    --couleur-fond-alt: #181d1b; /* blackGreen */
+    --couleur-carte: #1f2723;
+    --couleur-texte: #e9f2ed; /* mint */
+    --couleur-texte-doux: #a9b8af;
+    --couleur-accent: #37bc67; /* green */
+    --couleur-accent-fonce: #94cb99; /* algue : survol plus clair sur fond sombre */
+    --couleur-sur-accent: #0c0f0e; /* texte sombre sur les boutons verts */
+    --couleur-bordure: #34443b;
+    --couleur-erreur: #ff8a80;
+    --couleur-succes: #37bc67;
+    --couleur-entete: #0c0f0e;
+    --couleur-pied: #0c0f0e;
+    --couleur-texte-pied: #e9f2ed;
+}
+
+/* Le logo GitHub est noir : on l'inverse pour qu'il reste visible en mode sombre */
+[data-theme="sombre"] .logo-inverse {
+    filter: invert(1);
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--police);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--couleur-texte);
+    background-color: var(--couleur-fond);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+    margin: 0 0 0.75rem;
+}
+
+h1 {
+    font-size: clamp(2rem, 6vw, 3.25rem);
+}
+
+h2 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+h3 {
+    font-size: 1.15rem;
+}
+
+a {
+    color: var(--couleur-accent);
+}
+
+a:hover {
+    color: var(--couleur-accent-fonce);
+}
+
+/* Focus bien visible pour la navigation au clavier */
+:focus-visible {
+    outline: 3px solid var(--couleur-accent);
+    outline-offset: 3px;
+}
+
+/* Centre le contenu et garde une marge sur les côtés */
+.conteneur {
+    width: min(100% - 2rem, var(--largeur-max));
+    margin-inline: auto;
+}
+
+/* Lien d'évitement : caché hors de l'écran, visible au focus */
+.lien-evitement {
+    position: absolute;
+    top: 0.5rem;
+    left: -999px;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    background-color: var(--couleur-accent);
+    color: var(--couleur-sur-accent);
+}
+
+.lien-evitement:focus {
+    left: 0.5rem;
+}
+
+/* ---------- 3. En-tête et navigation ---------- */
+/* En-tête sombre : les textes y sont blancs et les survols en vert vif */
+.entete {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--couleur-entete);
+}
+
+/* Contour de focus visible sur le fond sombre */
+.entete :focus-visible {
+    outline-color: var(--couleur-vert-vif);
+}
+
+.entete__barre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0.75rem;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--couleur-texte-entete);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--couleur-vert-vif);
+}
+
+.menu-bouton {
+    padding: 0.4rem 0.9rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--couleur-texte-entete);
+    background-color: transparent;
+    border: 1px solid var(--couleur-texte-doux);
+    border-radius: var(--rayon);
+    cursor: pointer;
+}
+
+.menu-bouton:hover {
+    color: var(--couleur-vert-vif);
+    border-color: var(--couleur-vert-vif);
+}
+
+/* Bouton rond du mode clair / sombre ; margin-left: auto le pousse à droite */
+.theme-bouton {
+    width: 2.4rem;
+    height: 2.4rem;
+    margin-left: auto;
+    margin-right: 0.5rem;
+    font: inherit;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: var(--couleur-texte-entete);
+    background-color: transparent;
+    border: 1px solid var(--couleur-texte-doux);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.theme-bouton:hover {
+    color: var(--couleur-vert-vif);
+    border-color: var(--couleur-vert-vif);
+}
+
+/* Petit écran : la navigation prend toute la largeur, sous le logo */
+.navigation {
+    width: 100%;
+}
+
+/* Menu caché par défaut sur petit écran ; js/menu.js ajoute .est-ouvert */
+.menu {
+    display: none;
+    flex-direction: column;
+    margin: 0;
+    padding: 0.5rem 0 0;
+    list-style: none;
+}
+
+.menu.est-ouvert {
+    display: flex;
+}
+
+.menu a {
+    display: block;
+    padding: 0.6rem 0.25rem;
+    font-weight: 500;
+    color: var(--couleur-texte-entete);
+    text-decoration: none;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+    color: var(--couleur-vert-vif);
+}
+
+/* ---------- 4. Sections ---------- */
+section {
+    /* évite que le titre se cache sous l'en-tête collant après un clic dans le menu */
+    scroll-margin-top: var(--hauteur-entete);
+}
+
+.section {
+    padding-block: 3.5rem;
+}
+
+.section--alt {
+    background-color: var(--couleur-fond-alt);
+}
+
+.section__intro {
+    color: var(--couleur-texte-doux);
+}
+
+.texte-lisible {
+    max-width: 70ch;
+    text-align: justify;
+}
+
+/* ---------- 5. Accueil (héros) ---------- */
+.heros {
+    padding-block: 4rem 3rem;
+}
+
+/* Petit écran : photo au-dessus du texte (order: -1 la place en premier) */
+.heros__contenu {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.heros__photo {
+    order: -1;
+    width: 160px;
+    height: 160px;
+    object-fit: cover; /* remplit le cercle sans déformer la photo */
+    border-radius: 50%;
+    border: 4px solid var(--couleur-carte);
+    box-shadow: 0 0 0 3px var(--couleur-accent);
+}
+
+.heros__surtitre {
+    margin: 0 0 0.5rem;
+    font-weight: 600;
+    color: var(--couleur-accent);
+}
+
+.heros__titre {
+    margin: 0 0 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--couleur-texte-doux);
+}
+
+.heros__texte {
+    max-width: 60ch;
+    margin: 0 0 1.5rem;
+}
+
+.heros__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* ---------- 6. Boutons ---------- */
+.bouton {
+    display: inline-block;
+    padding: 0.7rem 1.3rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--couleur-sur-accent);
+    text-decoration: none;
+    background-color: var(--couleur-accent);
+    border: 2px solid var(--couleur-accent);
+    border-radius: var(--rayon);
+    cursor: pointer;
+    transition:
+        background-color 0.2s,
+        color 0.2s,
+        border-color 0.2s;
+}
+
+.bouton:hover {
+    color: var(--couleur-sur-accent);
+    background-color: var(--couleur-accent-fonce);
+    border-color: var(--couleur-accent-fonce);
+}
+
+.bouton--secondaire {
+    color: var(--couleur-accent);
+    background-color: transparent;
+}
+
+.bouton--secondaire:hover {
+    color: var(--couleur-sur-accent);
+    background-color: var(--couleur-accent);
+}
+
+/* ---------- 7. Compétences ---------- */
+.competences {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Chaque carte : logo au-dessus, nom de la technologie en dessous */
+.competences li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.1rem 1rem;
+    font-weight: 600;
+    text-align: center;
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    transition:
+        transform 0.2s,
+        border-color 0.2s;
+}
+
+.competences li:hover {
+    transform: translateY(-3px);
+    border-color: var(--couleur-accent);
+}
+
+.competences img {
+    width: 48px;
+    height: 48px;
+}
+
+/* Carte « Git et GitHub » : deux logos côte à côte */
+.competences__logos {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* ---------- 8. Projets : filtres et cartes ---------- */
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.filtre {
+    padding: 0.4rem 0.9rem;
+    font: inherit;
+    color: var(--couleur-texte);
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.filtre:hover {
+    color: var(--couleur-accent);
+    border-color: var(--couleur-accent);
+}
+
+/* Bouton actif : aria-pressed="true" est posé par js/projets.js */
+.filtre[aria-pressed="true"] {
+    color: var(--couleur-sur-accent);
+    background-color: var(--couleur-accent);
+    border-color: var(--couleur-accent);
+}
+
+.projets {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.carte {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.carte:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.08);
+}
+
+.carte h3,
+.carte p {
+    margin: 0;
+}
+
+/* Textes des cartes justifiés (sans effet sur les textes d'une seule ligne) */
+.carte p {
+    text-align: justify;
+}
+
+.carte__categorie {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--couleur-accent);
+}
+
+.carte__lien {
+    margin-top: auto;
+    font-weight: 600;
+}
+
+.carte__lien--bientot {
+    color: var(--couleur-texte-doux);
+    font-style: italic;
+}
+
+/* ---------- 9. Formulaire de contact ---------- */
+.formulaire {
+    display: grid;
+    gap: 1rem;
+    max-width: 600px;
+    margin-top: 1.5rem;
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.champ label {
+    font-weight: 600;
+}
+
+.champ input,
+.champ textarea {
+    padding: 0.65rem 0.8rem;
+    font: inherit;
+    color: var(--couleur-texte);
+    background-color: var(--couleur-carte);
+    /* bordure plus marquée que celle des cartes : un champ doit se repérer facilement */
+    border: 1px solid var(--couleur-texte-doux);
+    border-radius: var(--rayon);
+}
+
+.champ input:focus,
+.champ textarea:focus {
+    border-color: var(--couleur-accent);
+    outline: 2px solid var(--couleur-accent);
+    outline-offset: 1px;
+}
+
+/* Champ en erreur : aria-invalid="true" est posé par js/contact.js */
+.champ input[aria-invalid="true"],
+.champ textarea[aria-invalid="true"] {
+    border-color: var(--couleur-erreur);
+}
+
+.champ__erreur {
+    min-height: 1.2em;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--couleur-erreur);
+}
+
+.formulaire .bouton {
+    justify-self: start;
+}
+
+.formulaire__statut {
+    margin: 0;
+    font-weight: 600;
+}
+
+.formulaire__statut.succes {
+    color: var(--couleur-succes);
+}
+
+.formulaire__statut.erreur {
+    color: var(--couleur-erreur);
+}
+
+/* ---------- 10. Pied de page ---------- */
+.pied {
+    padding-block: 1.5rem;
+    color: var(--couleur-texte-pied);
+    background-color: var(--couleur-pied);
+}
+
+.pied__contenu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: center;
+}
+
+.pied p {
+    margin: 0;
+}
+
+.pied__liens {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pied a {
+    color: var(--couleur-texte-pied);
+}
+
+.pied a:hover {
+    color: var(--couleur-vert-vif);
+}
+
+/* =========================================================
+   11. Responsive : tablette et ordinateur (768 px et plus)
+   ========================================================= */
+@media (min-width: 768px) {
+    /* Le bouton « Menu » disparaît, le menu s'affiche en ligne */
+    .menu-bouton {
+        display: none;
+    }
+
+    /* margin-left: auto pousse le menu à droite ; order: 1 place le bouton de thème après le menu */
+    .navigation {
+        width: auto;
+        margin-left: auto;
+    }
+
+    .theme-bouton {
+        order: 1;
+        margin-left: 1.5rem;
+        margin-right: 0;
+    }
+
+    .menu {
+        display: flex;
+        flex-direction: row;
+        gap: 1.5rem;
+        padding: 0;
+    }
+
+    .heros {
+        padding-block: 6rem 5rem;
+    }
+
+    /* Grand écran : texte à gauche, photo à droite */
+    .heros__contenu {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .heros__photo {
+        order: 0;
+        flex-shrink: 0; /* la photo garde sa taille, le texte s'adapte */
+        width: 240px;
+        height: 240px;
+    }
+
+    .competences {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .projets {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pied__contenu {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+/* Grand écran (1024 px et plus) : 3 cartes de projets par ligne */
+@media (min-width: 1024px) {
+    .projets {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Respecte le réglage « réduire les animations » du système */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .bouton,
+    .carte,
+    .competences li {
+        transition: none;
+    }
+}

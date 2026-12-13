@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Portfolio de Massinissa Toumi, développeur full-stack basé à Ottawa." />
+    <title>Massinissa Toumi | Portfolio</title>
+
+    <!-- Chemins RELATIFS (sans / au début) : indispensable pour GitHub Pages -->
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <script src="js/theme.js"></script>
+
+    <!-- defer : les scripts s'exécutent une fois le HTML entièrement chargé -->
+    <script src="js/menu.js" defer></script>
+    <script src="js/projets.js" defer></script>
+    <script src="js/contact.js" defer></script>
+</head>
+
+<body>
+    <!-- Lien d'évitement : permet aux utilisateurs du clavier de sauter le menu -->
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+    <!-- ============ 1. EN-TÊTE ET NAVIGATION ============ -->
+    <header class="entete">
+        <div class="conteneur entete__barre">
+            <a class="logo" href="#accueil">Massinissa Toumi<span>.</span></a>
+
+            <!-- Bouton mode clair / sombre : aria-pressed="true" quand le mode sombre est actif -->
+            <button class="theme-bouton" type="button" aria-label="Mode sombre" aria-pressed="false">
+                ☾
+            </button>
+
+            <!-- Bouton visible seulement sur petit écran (voir css et js/menu.js) -->
+            <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu-principal">
+                Menu
+            </button>
+
+            <nav class="navigation" aria-label="Navigation principale">
+                <ul class="menu" id="menu-principal">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#a-propos">À propos</a></li>
+                    <li><a href="#competences">Compétences</a></li>
+                    <li><a href="#projets">Projets</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenu">
+        <!-- ============ 2. ACCUEIL (HÉROS) ============ -->
+        <section id="accueil" class="heros">
+            <!-- heros__contenu : met le texte et la photo côte à côte (voir css) -->
+            <div class="conteneur heros__contenu">
+                <div>
+                    <p class="heros__surtitre">Bonjour, je m'appelle</p>
+                    <h1>Massinissa Toumi</h1>
+                    <p class="heros__titre">
+                        Développeur full-stack Junior · Ottawa, ON
+                    </p>
+                    <p class="heros__texte">
+                        Je développe des applications web en HTML, CSS et
+                        JavaScript, des applications Android en Kotlin, des
+                        programmes en Java et des bases de données SQL
+                        Server. Je travaille actuellement sur mon portfolio,
+                        avec le souci d'apprendre en construisant du
+                        concret.
+                    </p>
+                    <p class="heros__texte">
+                        Bienvenue sur mon portfolio !
+                    </p>
+                    <div class="heros__actions">
+                        <a class="bouton" href="#projets">Voir mes projets</a>
+                        <a class="bouton bouton--secondaire" href="#contact">Me contacter</a>
+                    </div>
+                </div>
+
+                <!-- Photo recadrée en carré (310 × 310, 14 Ko) ; le CSS la rend ronde -->
+                <img class="heros__photo" src="assets/photo.jpg" alt="Photo de profil" width="310" height="310" />
+            </div>
+        </section>
+
+        <!-- ============ 3. À PROPOS ============ -->
+        <section id="a-propos" class="section">
+            <div class="conteneur">
+                <h2>À propos</h2>
+                <p class="texte-lisible">
+                    Passionné par les technologies et l’innovation, je suis
+                    un futur développeur informatique en formation au
+                    Collège La Cité, où je poursuis des études en
+                    programmation informatique.
+                </p>
+                <p class="texte-lisible">
+                    Mon parcours professionnel a débuté dans le domaine de
+                    l’électrotechnique. Titulaire d’un baccalauréat
+                    scientifique et d’une licence en sciences et
+                    technologies, spécialité électrotechnique, j’ai acquis
+                    plus de quatre ans d’expérience dans le secteur
+                    industriel en tant qu’électricien industriel. J’ai
+                    notamment travaillé chez Labelle et Cevital, où j’ai
+                    développé de solides compétences en maintenance
+                    électrique, en résolution de problèmes techniques et en
+                    environnement industriel.
+                </p>
+                <p class="texte-lisible">
+                    Depuis mon arrivée au Canada en décembre 2023, j’ai
+                    également enrichi mon expérience professionnelle dans le
+                    secteur du commerce et de la livraison, notamment auprès
+                    d’entreprises telles que Home Depot, Brick, Corbeil et
+                    Metro.
+                </p>
+                <p class="texte-lisible">
+                    Curieux, motivé et déterminé à apprendre
+                    continuellement, je m'intéresse particulièrement à la
+                    conception d’applications, au développement de solutions
+                    numériques et aux nouvelles technologies.
+                </p>
+                <p class="texte-lisible">
+                    <strong>Mon objectif :</strong> transformer les idées en
+                    solutions informatiques concrètes, utiles et innovantes.
+                </p>
+            </div>
+        </section>
+
+        <!-- ============ 4. COMPÉTENCES  ============ -->
+        <section id="competences" class="section section--alt">
+            <div class="conteneur">
+                <h2>Compétences</h2>
+                <ul class="competences">
+                    <li>
+                        <img src="assets/logos/html5.svg" alt="" width="48" height="48" />
+                        HTML5
+                    </li>
+                    <li>
+                        <img src="assets/logos/css3.svg" alt="" width="48" height="48" />
+                        CSS3 (Flexbox, Grid)
+                    </li>
+                    <li>
+                        <img src="assets/logos/javascript.svg" alt="" width="48" height="48" />
+                        JavaScript
+                    </li>
+                    <li>
+                        <img src="assets/logos/typescript.svg" alt="" width="48" height="48" />
+                        TypeScript
+                    </li>
+                    <li>
+                        <img src="assets/logos/react.svg" alt="" width="48" height="48" />
+                        React
+                    </li>
+                    <li>
+                        <img src="assets/logos/java.svg" alt="" width="48" height="48" />
+                        Java
+                    </li>
+                    <li>
+                        <img src="assets/logos/kotlin.svg" alt="" width="48" height="48" />
+                        Kotlin
+                    </li>
+                    <li>
+                        <img src="assets/logos/android.svg" alt="" width="48" height="48" />
+                        Android
+                    </li>
+                    <li>
+                        <img src="assets/logos/python.svg" alt="" width="48" height="48" />
+                        Python
+                    </li>
+                    <li>
+                        <img src="assets/logos/sql.svg" alt="" width="48" height="48" />
+                        SQL
+                    </li>
+                    <li>
+                        <span class="competences__logos">
+                            <img src="assets/logos/git.svg" alt="" width="48" height="48" />
+                            <img src="assets/logos/github.svg" alt="" width="48" height="48" class="logo-inverse" />
+                        </span>
+                        Git et GitHub
+                    </li>
+                    <li>
+                        <img src="assets/logos/ui-ux.svg" alt="" width="48" height="48" />
+                        UI/UX design
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ 5. PROJETS ============ -->
+        <!-- Les boutons de filtre et les cartes sont créés par js/projets.js à partir d'un tableau d'objets -->
+        <section id="projets" class="section">
+            <div class="conteneur">
+                <h2>Projets</h2>
+                <p class="section__intro">
+                    Filtrez mes projets par catégorie :
+                </p>
+                <div class="filtres" id="filtres" role="group" aria-label="Filtrer les projets par catégorie"></div>
+                <div class="projets" id="liste-projets"></div>
+                <noscript>
+                    <p>
+                        Activez JavaScript pour afficher la liste des
+                        projets.
+                    </p>
+                </noscript>
+            </div>
+        </section>
+
+        <!-- ============ 6. CONTACT ============ -->
+        <!-- À PERSONNALISER : remplace l'adresse courriel (2 endroits ci-dessous) -->
+        <section id="contact" class="section section--alt">
+            <div class="conteneur">
+                <h2>Contact</h2>
+                <p>
+                    Écrivez-moi directement à
+                    <a href="mailto:2742232@collegelacite.ca">2742232@collegelacite.ca</a>
+                    ou utilisez le formulaire ci-dessous.
+                </p>
+
+                <!-- novalidate : on désactive la validation du navigateur pour faire la nôtre en JavaScript -->
+                <form class="formulaire" id="formulaire-contact" novalidate>
+                    <div class="champ">
+                        <label for="nom">Nom</label>
+                        <input type="text" id="nom" name="nom" autocomplete="name" aria-describedby="erreur-nom" />
+                        <p class="champ__erreur" id="erreur-nom"></p>
+                    </div>
+
+                    <div class="champ">
+                        <label for="courriel">Courriel</label>
+                        <input type="email" id="courriel" name="courriel" autocomplete="email"
+                            aria-describedby="erreur-courriel" />
+                        <p class="champ__erreur" id="erreur-courriel"></p>
+                    </div>
+
+                    <div class="champ">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" aria-describedby="erreur-message"></textarea>
+                        <p class="champ__erreur" id="erreur-message"></p>
+                    </div>
+
+                    <button class="bouton" type="submit">Envoyer</button>
+
+                    <!-- aria-live : les lecteurs d'écran annoncent le message quand il change -->
+                    <p class="formulaire__statut" id="statut-formulaire" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ 7. PIED DE PAGE ============ -->
+    <footer class="pied">
+        <div class="conteneur pied__contenu">
+            <p>© 2026 Massinissa Toumi · Fait avec HTML, CSS et JS</p>
+            <ul class="pied__liens">
+                <li>
+                    <a href="https://github.com/massinissa-lang" target="_blank" rel="noopener">GitHub</a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+</body>
+
+</html>
